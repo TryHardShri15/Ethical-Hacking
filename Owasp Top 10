@@ -1,0 +1,76 @@
+Practical 01 
+
+Steps to follow: 
+1. Log-in Kali 
+
+2. Update Kali 
+    a. Open Terminal: 
+    b. Run the following command: 
+    sudo apt update && sudo apt upgrade -y 
+    c. Run the following command: 
+    sudo apt install apache2 mariadb-server php php-mysqli php-gd libapache2
+    mod-php git -y 
+
+3. Start Services 
+    a. Run the following commands: 
+    sudo service apache2 start 
+    sudo service mysql start 
+
+4. Download DVWA 
+    a. Run the following command:  
+    i. cd /var/www/html
+    ii. sudo git clone https://github.com/digininja/DVWA.git 
+    iii. sudo chmod -R 777 DVWA 
+
+5. Create Database 
+    a. Open MySQL: 
+    i. sudo mysql 
+    b. Run the following commands: 
+    i. CREATE DATABASE dvwa; 
+    ii. CREATE USER 'dvwa'@'localhost' IDENTIFIED BY 'password'; 
+    iii. GRANT ALL PRIVILEGES ON dvwa.* TO 'dvwa'@'localhost'; 
+    iv. FLUSH PRIVILEGES; 
+    v. EXIT; 
+
+6. Configure DVWA 
+a. Run the following command:  
+i. cd /var/www/html/DVWA/config
+ii. sudo cp config.inc.php.dist config.inc.php
+iii. sudo nano config.inc.php
+   
+7. Change: 
+a. $_DVWA[ 'db_user' ] = 'dvwa'; 
+b. $_DVWA[ 'db_password' ] = 'password'; 
+Save and exit. 
+
+8. Restart Apache 
+a. sudo service apache2 restart 
+  
+9. Open Browser. Go to: 
+a. http://localhost/DVWA  
+
+10. Login 
+    a. Username: admin 
+    b. Password: password 
+    Click Create / Reset Database 
+
+11. Set Security Level. Click DVWA Security 
+    a. Select: LOW 
+    Click Submit. 
+
+12. Open SQL Injection page. Click SQL Injection from left menu. 
+    a. In Normal Input, enter: 1. Click Submit to observe the result. Observe single 
+    user. 
+    b. Enter the following input: ' OR '1'='1. 
+
+13. Open XSS (Reflected): Click XSS (Reflected). 
+    a. In Normal Input, enter the following input: K. Click Submit. 
+    b. In XSS Attack, enter the following input: <script>alert('XSS')</script>. 
+     
+14. Popup appears. 
+ 
+15. In the end, run the following command: 
+a. sudo service apache2 stop 
+b. sudo service mysql stop 
+c. sudo ip -s -s neigh flush all 
+ 
