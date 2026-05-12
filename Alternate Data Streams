@@ -1,0 +1,36 @@
+Practical 05 – Alternate Data Streams (ADS)
+1. Start a Windows Virtual Machine.
+
+2. Create a normal text file.
+a. Open Command Prompt.
+b. Run:
+    echo This is a normal file > visible.txt
+
+3. Create an Alternate Data Stream (ADS).
+a. Run the following command:
+    echo Hidden Information > visible.txt:hidden.txt
+
+4. Verify the normal file contents.
+a. Run:
+    type visible.txt
+
+5. Access the hidden ADS content.
+a. Run:
+    more < visible.txt:hidden.txt
+6. Check file size in Explorer.
+a. Observe that the hidden data is not visible normally.
+
+7. Detect Alternate Data Streams.
+a. Run the following command:
+    dir /r
+8. Observe the ADS entry displayed with the file.
+
+9. Delete the ADS.
+a. Run:
+    notepad visible.txt:hidden.txt
+
+b. Delete the hidden content and save.
+
+10. Countermeasure Study.
+a. Learn how antivirus and monitoring tools detect ADS misuse.
+b. Understand why ADS can be abused for hiding malicious data.
