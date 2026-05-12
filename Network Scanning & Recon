@@ -1,0 +1,48 @@
+ 
+Practical 02 
+1. Open Terminal. Run the following command  
+a. ip a : Used to display IP address and network interface details. 
+ 
+Expected: IP address (e.g., 10.0.2.15) should be displayed. 
+2. Check Default Gateway.  
+a. Run the following command: 
+ip route 
+ 
+3. Running ifconfig: Run the following commands: 
+a. sudo apt install net-tools -y 
+b. ifconfig 
+
+4. View ARP Table 
+a. Run arp -a 
+
+5. Test Connectivity.  
+a. Run ping -c 4 8.8.8.8 
+Expected: Replies should be received with 0% packet loss. 
+
+6. Scan Open Ports of Target System. Run the following commands: 
+a. sudo nmap -sS <target-ip> 
+b. sudo nmap -sV <target-ip> 
+ 
+Replace <target-ip> with the IP address obtained using ip a. 
+Performs a TCP SYN scan to identify open ports. 
+ 
+ Expected: List of open ports and services will be displayed. 
+7. Packet Analysis  
+a. Open Wireshark 
+ 
+b. Open pcap File 
+i. Click File → Open 
+ii. Select downloaded .pcap file 
+ 
+c. Analyze Traffic 
+i. Look for: 
+  1. TCP handshake (SYN, SYN-ACK, ACK) 
+  2. DNS requests 
+  3. HTTP packets 
+ 
+d. Use filter examples: 
+i. tcp 
+ii. dns 
+iii. http 
+ 
+Expected: Network packets should be visible in the interface. 
